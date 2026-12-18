@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F6FC" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <title>WinScroll 1.1 — Release Notes</title>
+    <link rel="stylesheet" href="/feel/reader.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="masthead-brand"><i></i>The Slow Web</span>
+        <span class="masthead-meta">
+          <span>Reader No. 3</span>
+          <b>Changelog</b>
+        </span>
+      </div>
+    </header>
+
+    <article>
+      <p class="kicker">Release notes · Desktop app</p>
+      <div class="release">
+        <h1>WinScroll <em>1.1</em></h1>
+        <code>stable</code>
+      </div>
+      <p class="dek">
+        A shorter glide curve, a quieter tray icon, and the return of the
+        per-app exclusion list people kept asking for.
+      </p>
+
+      <div class="byline">
+        <span><strong>Release team</strong></span>
+        <span class="dot"></span>
+        <span>6 min read</span>
+        <span class="dot"></span>
+        <span>12 November 2026</span>
+      </div>
+
+      <div class="tagrow">
+        <span class="tag new">14 fixes</span>
+        <span class="tag new">6 additions</span>
+        <span class="tag fix">2 known issues</span>
+      </div>
+
+      <div class="prose">
+        <p>
+          Version 1.1 is the first release built entirely on the new animator.
+          The headline change is simple to describe and hard to get right: every
+          wheel notch now decays a little faster, so a long flick settles in
+          about a third less time while still covering the same distance. If
+          you liked 1.0, you will like this more. If you found 1.0 floaty, this
+          is the version to try again.
+        </p>
+
+        <h2>Added</h2>
+
+        <h3>Per-app exclusions that actually persist</h3>
+        <p>
+          The exclusion list now survives restarts and updates. Add a process
+          by name, or hover its window for three seconds and pick it from the
+          suggestion. Excluded apps fall back to the native Windows curve
+          immediately, without a restart.
+        </p>
+
+        <h3>A 60 fps budget you can see</h3>
+        <p>
+          The settings card shows a live frame-time graph. If another overlay or
+          a heavy browser tab is eating frames, the animator quietly reduces
+          its own work rather than stuttering. The graph is diagnostic, not
+          decorative.
+        </p>
+
+        <h3>Keyboard-first presets</h3>
+        <p>
+          <code>Ctrl + Alt + 1/2/3</code> switches between Subtle, Balanced and
+          Fast from anywhere. The tray tooltip confirms the change so you do not
+          need to open the window.
+        </p>
+
+        <ul>
+          <li>Tray menu now shows the active preset and the current decay value.</li>
+          <li>New installer remembers the previous install directory.</li>
+          <li>Portable mode: settings can live next to the executable.</li>
+          <li>
+            <code>--reset-config</code> flag restores factory defaults without
+            touching the license.
+          </li>
+          <li>High-DPI settings window scales cleanly at 150% and 200%.</li>
+          <li>Reduced-motion users get a short, linear glide automatically.</li>
+        </ul>
+
+        <h2>Changed</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>1.0</th>
+              <th>1.1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Default decay</td>
+              <td><code>0.88</code></td>
+              <td><code>0.84</code></td>
+            </tr>
+            <tr>
+              <td>Settle time (1 notch)</td>
+              <td>~460 ms</td>
+              <td>~310 ms</td>
+            </tr>
+            <tr>
+              <td>Animator</td>
+              <td>Timer loop</td>
+              <td>Compositor-synced</td>
+            </tr>
+            <tr>
+              <td>Exclusion storage</td>
+              <td>Session</td>
+              <td>Persistent</td>
+            </tr>
+            <tr>
+              <td>Idle CPU</td>
+              <td>0.4%</td>
+              <td>&lt;0.1%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          The tray icon is now monochrome by default and only shows the red
+          accent when the app is paused. We heard from enough of you that a
+          permanently animated tray icon was its own small distraction.
+        </p>
+
+        <blockquote class="pullquote">
+          The best update is the one you stop noticing by lunchtime.
+          <cite>Release notes, 1.0</cite>
+        </blockquote>
+
+        <h2>Fixed</h2>
+
+        <ul>
+          <li>
+            Wheel input could double-apply in Electron apps when a second
+            pointer device was connected.
+          </li>
+          <li>
+            Fast preset occasionally overshot the top of long documents and
+            bounced back.
+          </li>
+          <li>
+            Horizontal tilt wheels on some Logitech mice were being treated as
+            vertical scroll.
+          </li>
+          <li>
+            Settings window could open behind the taskbar on secondary
+            monitors.
+          </li>
+          <li>
+            Sleep/resume left the animator running at a stale frame budget.
+          </li>
+          <li>
+            Installer failed silently when the target folder contained a space
+            and a non-ASCII character.
+          </li>
+          <li>
+            Uninstall left a single registry key behind on Windows 10 21H2.
+          </li>
+        </ul>
+
+        <div class="note">
+          <b>Known issues</b>
+          <p>
+            Remote desktop sessions still fall back to native scrolling while
+            the session is active. Some games with raw mouse input ignore the
+            hook; add them to exclusions if the result feels inconsistent.
+          </p>
+        </div>
+
+        <h2>Upgrading</h2>
+
+        <p>
+          Existing licenses carry over automatically. Run the new installer over
+          the old version; your presets and exclusion list are preserved. The
+          trial is 14 days from first launch, and the update does not reset it.
+        </p>
+
+        <p>
+          If you are on 1.0 and happy there, nothing forces the upgrade. But the
+          shorter curve is the change most people notice first, and it is the
+          one we are proudest of.
+        </p>
+
+        <p class="endnote">
+          <b>The Slow Web</b> publishes one reader-friendly document at a time.
+          This page is a demo inside WinScroll — no ads, no trackers, no
+          interstitials. Just words and a wheel.
+        </p>
+      </div>
+    </article>
+
+    <script src="/feel/reader.js"></script>
+  </body>
+</html>

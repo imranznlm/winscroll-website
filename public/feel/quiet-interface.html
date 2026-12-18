@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F7F6FC" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex" />
+    <title>The Quiet Interface — The Slow Web</title>
+    <link rel="stylesheet" href="/feel/reader.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="masthead-brand"><i></i>The Slow Web</span>
+        <span class="masthead-meta">
+          <span>Reader No. 1</span>
+          <b>No ads</b>
+        </span>
+      </div>
+    </header>
+
+    <article>
+      <p class="kicker">Essay · Interface design</p>
+      <h1>The Quiet <em>Interface</em></h1>
+      <p class="dek">
+        Good software does not announce itself. It hands you the thing you came
+        for, then steps back into the room and waits.
+      </p>
+
+      <div class="byline">
+        <span><strong>Ada Mercer</strong></span>
+        <span class="dot"></span>
+        <span>11 min read</span>
+        <span class="dot"></span>
+        <span>March 2026</span>
+      </div>
+
+      <div class="tagrow">
+        <span class="tag new">Long read</span>
+        <span class="tag">Craft</span>
+        <span class="tag">Motion</span>
+      </div>
+
+      <div class="prose">
+        <p>
+          There is a specific sound a room makes when everyone in it is
+          concentrating. Not silence, exactly. More like the hum of a
+          refrigerator, or rain on a window three floors up. You stop hearing
+          it after a minute, and that is the point. The best interfaces work the
+          same way: they become the room.
+        </p>
+
+        <p>
+          I have been collecting examples for years. A text editor that opens
+          before your finger leaves the keyboard. A train timetable that shows
+          the next departure without asking where you are going. A volume
+          slider that moves at the same speed as your hand. None of these are
+          clever. All of them are quiet.
+        </p>
+
+        <h2>Motion is grammar</h2>
+
+        <p>
+          We tend to treat animation as decoration, a coat of paint applied
+          after the real work is done. That gets it backwards. Motion is how an
+          interface explains cause and effect. A panel that slides in from the
+          edge tells you where it came from and where it will go when you are
+          finished with it. A panel that fades in from nowhere tells you
+          nothing, and you spend the next second guessing.
+        </p>
+
+        <p>
+          When motion is honest, it is almost invisible. You do not notice the
+          easing curve. You notice that you are no longer confused. The scroll
+          position does not leap; it travels. The cursor does not teleport; it
+          is carried. Your eye is given a thread to follow, and following it
+          costs nothing.
+        </p>
+
+        <blockquote class="pullquote">
+          A jump is a question. A glide is an answer.
+          <cite>Field notes, notebook 14</cite>
+        </blockquote>
+
+        <h2>The cost of a jump</h2>
+
+        <p>
+          Watch someone scroll a long document with a stock mouse wheel. Each
+          notch moves the page by a fixed number of lines, instantly. It is
+          accurate and it is exhausting. Your eye has to re-find its place after
+          every click, over and over, a hundred small saccades where one smooth
+          movement would have done. The page is not slow. The reading is.
+        </p>
+
+        <p>
+          This is not a hardware problem. The wheel is a fine instrument. It is
+          a translation problem. The wheel reports discrete events, the display
+          asks for continuous frames, and the software in between does the
+          laziest possible conversion. Most of the time nobody complains,
+          because most of the time we are not reading anything long enough to
+          notice.
+        </p>
+
+        <div class="figure">
+          <div class="figure-grid" aria-hidden="true">
+            <span style="height: 18%"></span>
+            <span style="height: 34%"></span>
+            <span style="height: 52%"></span>
+            <span class="hot" style="height: 74%"></span>
+            <span style="height: 88%"></span>
+            <span style="height: 100%"></span>
+          </div>
+          <figcaption>
+            Wheel input, frame by frame. A glide distributes one notch across
+            many frames instead of spending it at once.
+          </figcaption>
+        </div>
+
+        <h2>Three rules for quiet motion</h2>
+
+        <h3>1. Never move something the reader is already tracking</h3>
+        <p>
+          If the eye is on a line of text, that line should not shift
+          sideways. Movement should happen around the reading position, not
+          through it. Sticky headers, floating toolbars and auto-playing
+          carousels all break this rule, which is why they feel like being
+          interrupted even when they are useful.
+        </p>
+
+        <h3>2. Match the input, not the brand</h3>
+        <p>
+          A slow, luxurious reveal is lovely on a marketing page and terrible in
+          a settings panel. The correct duration is the one that makes the
+          gesture feel like it had weight. A wheel notch is a light physical
+          thing. It deserves a light, physical response, not a three-second
+          cinematic transition.
+        </p>
+
+        <h3>3. Always land somewhere useful</h3>
+        <p>
+          Inertia without precision is just drift. The motion should settle on a
+          real position, respect the edges of the document, and never leave the
+          reader mid-line. If a glide cannot promise that, it is not an
+          improvement. It is a different kind of jump.
+        </p>
+
+        <div class="note">
+          <b>Field test</b>
+          <p>
+            Pick the longest article you can find. Scroll to the middle with the
+            wheel. Then scroll back. If you can keep your place without
+            thinking, the motion is working. If you cannot, it is not.
+          </p>
+        </div>
+
+        <h2>What quiet feels like</h2>
+
+        <p>
+          Quiet is not the absence of feedback. It is feedback at the right
+          volume. The page still moves; it simply moves the way a heavy door
+          closes, with a little weight and no slam. After a minute you stop
+          noticing the interface at all, which is the highest compirisnt you can
+          pay it.
+        </p>
+
+        <p>
+          The next time you finish an article and cannot remember scrolling,
+          that is not a failure of attention. That is the room doing its job.
+        </p>
+
+        <p class="endnote">
+          <b>The Slow Web</b> publishes one reader-friendly essay at a time.
+          This page is a demo inside WinScroll — no ads, no trackers, no
+          interstitials. Just words and a wheel.
+        </p>
+      </div>
+    </article>
+
+    <script src="/feel/reader.js"></script>
+  </body>
+</html>

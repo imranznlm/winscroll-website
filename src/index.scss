@@ -1,0 +1,15 @@
+// =============================================================================
+// WinScroll — stylesheet entry
+// Layer order matters: Tailwind base → design system partials → utilities.
+// =============================================================================
+
+@use "./styles/tw";
+@use "./styles/base";
+@use "./styles/chrome";
+@use "./styles/how";
+@use "./styles/feel";
+@use "./styles/glide";
+@use "./styles/audience";
+@use "./styles/pricing";
+@use "./styles/closing";
+@use "./styles/tw-utilities";
